@@ -38,4 +38,15 @@ class HelloControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
     }
+
+    @Test
+    void exposesInfo() throws Exception {
+        mockMvc.perform(get("/api/info"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("application/json"))
+                .andExpect(jsonPath("$.application").value("hello-server"))
+                .andExpect(jsonPath("$.purpose").value("observe-server-execution"));
+    }
 }
+
+
